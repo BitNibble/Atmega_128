@@ -55,7 +55,7 @@ PCF8575_Handler pcf8575 = pcf8575_enable(32,16);
 char uartmsg[UART1_RX_BUFFER_SIZE] = {0}; // One shot
 char uartmsgprint[UART1_RX_BUFFER_SIZE] = {0}; // triggered
 
-l293.enable(&l293.par,0);
+l293.enable(&l293.par);
 
 while(TRUE){
 lcd02p()->reboot();
@@ -69,9 +69,9 @@ lcd02p()->gotoxy(1,0);
 func()->rmcrnl(uartmsgprint);
 lcd02p()->string_size(uartmsgprint,16);
 
-if(!strcmp("stop\r\n",uartmsgprint)){ l293.dir(&l293.par,0); pcf8575.writehbits(&pcf8575.par,0xFFFF,HIGH);}
-if(!strcmp("forward\r\n",uartmsgprint)){ l293.dir(&l293.par,1); pcf8575.writehbits(&pcf8575.par,0xFFFF,LOW); }
-if(!strcmp("reverse\r\n",uartmsgprint)){ l293.dir(&l293.par,2); }
+if(!strcmp("stop\r\n",uartmsgprint)){ l293.stop(&l293.par); pcf8575.writehbits(&pcf8575.par,0xFFFF,HIGH);}
+if(!strcmp("forward\r\n",uartmsgprint)){ l293.forward(&l293.par); pcf8575.writehbits(&pcf8575.par,0xFFFF,LOW); }
+if(!strcmp("reverse\r\n",uartmsgprint)){ l293.reverse(&l293.par); }
 
 }}
 
