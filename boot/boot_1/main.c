@@ -9,7 +9,7 @@
 int main(void)
 {
 	uint8_t i = 0xFF;
-	dev()->gpioc->ddr.var |= ((1 << PC0) | (1 << PC7));
+	dev()->gpioc->ddr.var |= (1 << PC0);
 
 	if (pgm_read_word(0x0000) == 0xFFFF) {
 		for (i = 0; i < 6; i++)
@@ -22,9 +22,9 @@ int main(void)
 	}else{
 		for (i = 0; i < 6; i++)
 		{
-			dev()->gpioc->port.var &= ~(1 << PC7);
+			dev()->gpioc->port.var &= ~(1 << PC0);
 			_delay_ms(50);
-			dev()->gpioc->port.var |= (1 << PC7);
+			dev()->gpioc->port.var |= (1 << PC0);
 			_delay_ms(50);
 		}
 	}

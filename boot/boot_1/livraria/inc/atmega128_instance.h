@@ -13,6 +13,14 @@ Date:	  27092025
 #include <avr/sfr_defs.h>
 
 /*** Define & Macro ***/
+#define ZERO 0
+#define ONE 1
+#define TWO 2
+#define NIBBLE_BITS 4
+#define BYTE_BITS 8
+#define DBYTE_BITS 16
+#define WORD_BITS 32
+
 #define REG_GAP_NAME2(x, y) x##y
 #define REG_GAP_NAME(x, y) REG_GAP_NAME2(x, y)
 #define REG_GAP(start, end) uint8_t REG_GAP_NAME(_r, __LINE__)[(end - start) - 1]
@@ -69,7 +77,7 @@ typedef volatile struct {
 
 // Analog to Digital Converter (ADC)
 typedef volatile struct {
-	U_word adc; // 0x24 0x25
+	U_dbyte adc; // 0x24 0x25
 	ADCSRA_TypeDef adcsra; // 0x26
 	ADMUX_TypeDef admux; // 0x27
 } Atmega128_AnalogToDigitalConverter;
@@ -86,7 +94,7 @@ typedef volatile struct {
 	uint8_t fill1[5]; // (5B - 55) - 1
 	RAMPZ_TypeDef rampz; // 0x5B
 	XDIV_TypeDef xdiv; // 0x5C
-	U_word sp; // 0x5D 0x5E
+	U_dbyte sp; // 0x5D 0x5E
 	SREG_TypeDef sreg; // 0x5F
 	uint8_t fill2[12]; // (6C - 5F) - 1
 	XMCRB_TypeDef xmcrb; // 0x6C
@@ -99,7 +107,7 @@ typedef volatile struct {
 typedef volatile struct {
 	EECR_TypeDef eecr; // 0x3C
 	U_byte eedr; // 0x3D
-	U_word eear; // 0x3E 0x3F
+	U_dbyte eear; // 0x3E 0x3F
 } Atmega128_Eeprom;
 
 // External Interrupts (EXINT)
@@ -184,17 +192,17 @@ typedef volatile struct {
 typedef volatile struct {
 	SFIOR_TypeDef sfior; // 0x40
 	uint8_t fill1[5]; // (46 - 40) - 1
-	U_word icr1; // 0x46 0x47
-	U_word ocr1b; // 0x48 0x49
-	U_word ocr1a; // 0x4A 0x4B
-	U_word tcnt1; // 0x4C 0x4D
+	U_dbyte icr1; // 0x46 0x47
+	U_dbyte ocr1b; // 0x48 0x49
+	U_dbyte ocr1a; // 0x4A 0x4B
+	U_dbyte tcnt1; // 0x4C 0x4D
 	TCCR1B_TypeDef tccr1b; // 0x4E
 	TCCR1A_TypeDef tccr1a; // 0x4F
 	uint8_t fill2[6]; // (56 - 4F) - 1
 	TIFR_TypeDef tifr; // 0x56
 	TIMSK_TypeDef timsk; // 0x57
 	uint8_t fill3[32]; // (78 - 57) - 1
-	U_word ocr1c; // 0x78 0x79
+	U_dbyte ocr1c; // 0x78 0x79
 	TCCR1C_TypeDef tccr1c; // 0x7A
 	uint8_t fill4; // (7C - 7A) - 1
 	ETIFR_TypeDef etifr; // 0x7C
@@ -208,11 +216,11 @@ typedef volatile struct {
 	ETIFR_TypeDef etifr; // 0x7C
 	ETIMSK_TypeDef etimsk; // 0x7D
 	uint8_t fill2[2]; // (80 - 7D) - 1
-	U_word icr3; // 0x80 0x81
-	U_word ocr3c; // 0x82 0x83
-	U_word ocr3b; // 0x84 0x85
-	U_word ocr3a; // 0x86 0x87
-	U_word tcnt3; // 0x88 0x89
+	U_dbyte icr3; // 0x80 0x81
+	U_dbyte ocr3c; // 0x82 0x83
+	U_dbyte ocr3b; // 0x84 0x85
+	U_dbyte ocr3a; // 0x86 0x87
+	U_dbyte tcnt3; // 0x88 0x89
 	TCCR3B_TypeDef tccr3b; // 0x8A
 	TCCR3A_TypeDef tccr3a; // 0x8B
 	TCCR3C_TypeDef tccr3c; // 0x8C

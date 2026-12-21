@@ -16,12 +16,12 @@ static unsigned int ft_Delay_Lock[FTDELAY_SIZE] = {0};
 static unsigned int ftCounter[FTDELAY_SIZE] = {0};
 	
 /*** Local ***/
+uint8_t _get_pos(uint8_t size_block, uint8_t block_n);
 uint8_t _var_mask(uint8_t var, uint8_t Msk);
 uint8_t _var_imask(uint8_t var, uint8_t Msk);
 uint8_t _size_to_block(uint8_t size_block);
 uint8_t _block_to_size(uint8_t block);
 uint8_t _get_mask(uint8_t size_block, uint8_t Pos);
-uint8_t _get_pos(uint8_t size_block, uint8_t block_n);
 uint8_t _mask_pos(uint8_t Msk);
 uint8_t _mask_data(uint8_t Msk, uint8_t data);
 
@@ -90,17 +90,17 @@ dev_atmega128* dev(void){ return (dev_atmega128*) &atmega128_setup; }
 /*******************************************************************/
 /***************** Procedure and Function definition ***************/
 /*******************************************************************/
-uint16_t readHLbyte(U_word reg){
+uint16_t readHLbyte(U_dbyte reg){
 	return (reg.par.h.var << 8) | reg.par.l.var;
 }
-uint16_t readLHbyte(U_word reg){
+uint16_t readLHbyte(U_dbyte reg){
 	return (reg.par.l.var << 8) | reg.par.h.var;
 }
-U_word writeHLbyte(uint16_t val){
-	U_word reg; reg.par.h.var = (val >> 8) & 0xFF; reg.par.l.var = val & 0xFF; return reg;
+U_dbyte writeHLbyte(uint16_t val){
+	U_dbyte reg; reg.par.h.var = (val >> 8) & 0xFF; reg.par.l.var = val & 0xFF; return reg;
 }
-U_word writeLHbyte(uint16_t val){
-	U_word reg; reg.par.l.var = (val >> 8) & 0xFF; reg.par.h.var = val & 0xFF; return reg;
+U_dbyte writeLHbyte(uint16_t val){
+	U_dbyte reg; reg.par.l.var = (val >> 8) & 0xFF; reg.par.h.var = val & 0xFF; return reg;
 }
 uint16_t swapbyte(uint16_t num){uint16_t tp; tp = (num << 8); return (num >> 8) | tp;}
 
@@ -113,13 +113,24 @@ uint16_t BAUDRATEdouble(uint32_t BAUD){uint32_t baudrate = F_CPU/8; baudrate /= 
 uint16_t BAUDRATEsynchronous(uint32_t BAUD){uint32_t baudrate = F_CPU/2; baudrate /= BAUD; baudrate -= 1; return (uint16_t) baudrate;}
 #if defined(_ATMEGA128_INSTANCE_H_)
 
-void ClockPrescalerSelect(volatile uint8_t prescaler){ volatile uint8_t sreg; prescaler &= 0x7F;
-	sreg = atmega128_setup.cpu->sreg.var; atmega128_setup.cpu->sreg.var &= ~(1 << 7); 
-	atmega128_setup.cpu->xdiv.var = prescaler; atmega128_setup.cpu->xdiv.par.xdiven = 1; 
-	atmega128_setup.cpu->sreg.var = sreg;
+void ClockPrescalerSelect(volatile uint8_t prescaler)
+{
+	prescaler &= 0x7F;
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		atmega128_setup.cpu->xdiv.var = prescaler;         // Load divider with XDIVEN = 0
+		atmega128_setup.cpu->xdiv.var = prescaler | (1 << XDIVEN); // Enable divider cleanly
+	}
 }
-void MoveInterruptsToBoot(void){volatile uint8_t sreg; sreg = atmega128_setup.cpu->sreg.var; atmega128_setup.cpu->sreg.var &= ~(1 << 7);
-	atmega128_setup.cpu->mcucr.par.ivce = 1; atmega128_setup.cpu->mcucr.par.ivsel = 1; atmega128_setup.cpu->sreg.var = sreg;
+
+void MoveInterruptsToBoot(void)
+{
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		uint8_t base = atmega128_setup.cpu->mcucr.var & ~((1 << IVCE) | (1 << IVSEL));
+		atmega128_setup.cpu->mcucr.var = base | (1 << IVCE);
+		atmega128_setup.cpu->mcucr.var = base | (1 << IVSEL);
+	}
 }
 
 #endif
@@ -135,6 +146,9 @@ inline uint8_t Msk_Pos(uint8_t Msk){
 	return Pos;
 }
 /*** SUB Tools ***/
+inline uint8_t _get_pos(uint8_t size_block, uint8_t block_n){
+	return size_block * block_n;
+}
 inline uint8_t _var_mask(uint8_t var, uint8_t Msk){
 	return (var & Msk);
 }
@@ -149,9 +163,6 @@ inline uint8_t _block_to_size(uint8_t block) {
 }
 inline uint8_t _get_mask(uint8_t size_block, uint8_t Pos){
 	return _size_to_block(size_block) << Pos;
-}
-inline uint8_t _get_pos(uint8_t size_block, uint8_t block_n){
-	return size_block * block_n;
 }
 inline uint8_t _mask_pos(uint8_t Msk){
 	return Msk ? (unsigned int)__builtin_ctz(Msk) : 0U;
