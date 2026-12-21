@@ -27,7 +27,7 @@ typedef union {
 		U_byte h;
 	}par;
 	uint16_t var;
-} U_word;
+} U_dbyte;
 
 /*****************************/
 /*****     REGISTER       ****/
@@ -36,7 +36,7 @@ typedef union {
 // PINE 0x21 (U_byte)
 // DDRE 0x22 (U_byte)
 // PORTE 0x23 (U_byte)
-// ADCL ADCH 0x24 0x25 (U_word)
+// ADCL ADCH 0x24 0x25 (U_dbyte)
 typedef union {
 	struct{
 		uint8_t adps : 3, adie : 1, adif : 1, adfr : 1, adsc : 1, aden : 1;
@@ -101,7 +101,7 @@ typedef union {
 	uint8_t var;
 } EECR_TypeDef; // 0x3C
 // EEDR 0x3D (U_byte)
-// EEARL EEARH 0x3E 0x3F (U_word)
+// EEARL EEARH 0x3E 0x3F (U_dbyte)
 typedef union {
 	struct{
 		uint8_t psr321 : 1, psr0 : 1, pud : 1, acme : 1, fill0 : 3, tsm : 1;
@@ -123,10 +123,10 @@ typedef union {
 	}par;
 	uint8_t var;
 } TCCR2_TypeDef; // 0x45
-// ICR1L ICR1H 0x46 0x47 (U_word)
-// OCR1BL OCR1BH 0x48 0x49 (U_word)
-// OCR1AL OCR1AH 0x4A 0x4B (U_word)
-// TCNT1L TCNT1H 0x4C 0x4D (U_word)
+// ICR1L ICR1H 0x46 0x47 (U_dbyte)
+// OCR1BL OCR1BH 0x48 0x49 (U_dbyte)
+// OCR1AL OCR1AH 0x4A 0x4B (U_dbyte)
+// TCNT1L TCNT1H 0x4C 0x4D (U_dbyte)
 typedef union {
 	struct{
 		uint8_t cs1 : 3, wgm12 : 1, wgm13 : 1, fill0 : 1, ices1 : 1, icnc1 : 1;
@@ -207,7 +207,7 @@ typedef union {
 	}par;
 	uint8_t var;
 } XDIV_TypeDef; // 0x5C
-// SPL SPH 0x5D 0x5E (U_word)
+// SPL SPH 0x5D 0x5E (U_dbyte)
 typedef union {
 	struct{
 		uint8_t c : 1, z : 1, n : 1, v : 1, s : 1, h : 1, t : 1, i : 1;
@@ -273,7 +273,7 @@ typedef union {
 // Reserved 0x75
 // Reserved 0x76
 // Reserved 0x77
-// OCR1CL OCR1CH 0x78 0x79 (U_word)
+// OCR1CL OCR1CH 0x78 0x79 (U_dbyte)
 typedef union {
 	struct{
 		uint8_t fill0 : 5, foc1c : 1, foc1b : 1, foc1a : 1;
@@ -295,11 +295,11 @@ typedef union {
 } ETIMSK_TypeDef; // 0x7D
 // Reserved 0x7E
 // Reserved 0x7F
-// ICR3L ICR3H 0x80 0x81 (U_word)
-// OCR3CL OCR3CH 0x82 0x83 (U_word)
-// OCR3BL OCR3BH 0x84 0x85 (U_word)
-// OCR3AL OCR3AH 0x86 0x87 (U_word)
-// TCNT3L TCNT3H 0x88 0x89 (U_word)
+// ICR3L ICR3H 0x80 0x81 (U_dbyte)
+// OCR3CL OCR3CH 0x82 0x83 (U_dbyte)
+// OCR3BL OCR3BH 0x84 0x85 (U_dbyte)
+// OCR3AL OCR3AH 0x86 0x87 (U_dbyte)
+// TCNT3L TCNT3H 0x88 0x89 (U_dbyte)
 typedef union {
 	struct{
 		uint8_t cs3 : 3, wgm32 : 1, wgm33 : 1, fill0 : 1, ices3 : 1, icnc3 : 1;

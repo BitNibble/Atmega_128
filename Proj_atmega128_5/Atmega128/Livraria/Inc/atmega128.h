@@ -34,14 +34,7 @@ Date:	  27092025
 /*** Constant & Macro ***/
 #define SRAMSTART 0x0100
 #define SRAMEND 0x10FF
-#define ZERO 0
-#define ONE 1
-#define TWO 2
-#define NIBBLE_BITS 4
-#define BYTE_BITS 8
-#define WORD_BITS 16
-#define DWORD_BITS 32
-#define QWORD_BITS 64
+
 // Macros for common operations
 #define SET_REG(REG, HBITS)		(REG |= HBITS)
 #define CLEAR_REG(REG, HBITS)	(REG &= ~HBITS)
@@ -109,10 +102,10 @@ dev_atmega128* dev(void);
 /*******************************************************************/
 /**************** Procedure and Function declaration ***************/
 /*******************************************************************/
-uint16_t readHLbyte(U_word reg);
-uint16_t readLHbyte(U_word reg);
-U_word writeHLbyte(uint16_t val);
-U_word writeLHbyte(uint16_t val);
+uint16_t readHLbyte(U_dbyte reg);
+uint16_t readLHbyte(U_dbyte reg);
+U_dbyte writeHLbyte(uint16_t val);
+U_dbyte writeLHbyte(uint16_t val);
 uint16_t swapbyte(uint16_t num);
 
 /*******************************************************************/
