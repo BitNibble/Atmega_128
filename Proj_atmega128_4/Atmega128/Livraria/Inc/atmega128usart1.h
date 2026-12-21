@@ -38,17 +38,8 @@ Date:     04/09/2025
 #define UART_BUFFER_OVERFLOW	0x0200              /* receive ring buffer overflow */
 #define UART_NO_DATA			0x0100              /* no receive data available    */
 
-/*** Callback ***/
-typedef struct {
-	void (*rx_vect)(void);
-	void (*udre_vect)(void);
-	void (*tx_vect)(void);
-}USART1_Callback;
-
 /*** Handler ***/
 typedef struct {
-	USART1_Callback callback;
-	
 	// V-table
 	UARTvar (*read)(void);
 	UARTvar (*getch)(void);

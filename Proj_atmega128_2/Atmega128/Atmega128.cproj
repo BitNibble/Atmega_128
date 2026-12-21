@@ -187,9 +187,6 @@
     <Compile Include="Livraria\Inc\atmega128.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega128analog.h">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="Livraria\Inc\atmega128interrupt.h">
       <SubType>compile</SubType>
     </Compile>
@@ -220,7 +217,13 @@
     <Compile Include="Livraria\Inc\atmega128usart1.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\Inc\atmega128_analog.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\Inc\atmega128_instance.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega128_irq.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\atmega128_register.h">
@@ -230,6 +233,9 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\bt05atcommands.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\BT_Commands.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\buffer.h">
@@ -257,6 +263,9 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\keypad.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\l293d.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\lcd.h">
@@ -298,9 +307,6 @@
     <Compile Include="Livraria\Src\atmega128.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega128analog.c">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="Livraria\Src\atmega128interrupt.c">
       <SubType>compile</SubType>
     </Compile>
@@ -331,10 +337,19 @@
     <Compile Include="Livraria\Src\atmega128usart1.c">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\Src\atmega128_analog.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega128_irq.c">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\Src\atmegaeeprom.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\bt05atcommands.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\BT_Commands.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\buffer.c">
@@ -362,6 +377,9 @@
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\keypad.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\l293d.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\lcd.c">

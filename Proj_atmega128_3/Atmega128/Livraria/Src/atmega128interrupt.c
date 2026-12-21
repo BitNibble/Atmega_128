@@ -16,17 +16,6 @@ uint8_t INTERRUPT_reset_status(void);
 
 /*** Internal State ***/
 static EXINT0_Handler atmega128_exint = {
-	// Callback
-	.callback = {
-		.int0_vect = NULL,
-		.int1_vect = NULL,
-		.int2_vect = NULL,
-		.int3_vect = NULL,
-		.int4_vect = NULL,
-		.int5_vect = NULL,
-		.int6_vect = NULL,
-		.int7_vect = NULL
-	},
 	// V-table
 	.set = INTERRUPT_set,
 	.off = INTERRUPT_off,
@@ -306,56 +295,6 @@ void INTERRUPT_on(uint8_t channel)
 		break;
 		default:
 		break;
-	}
-}
-
-/*** Interrupt ***/
-ISR(INT0_vect)
-{
-	if(atmega128_exint.callback.int0_vect) {
-		atmega128_exint.callback.int0_vect();
-	}
-}
-ISR(INT1_vect)
-{
-	if(atmega128_exint.callback.int1_vect) {
-		atmega128_exint.callback.int1_vect();
-	}
-}
-ISR(INT2_vect)
-{
-	if(atmega128_exint.callback.int2_vect) {
-		atmega128_exint.callback.int2_vect();
-	}	
-}
-ISR(INT3_vect)
-{
-	if(atmega128_exint.callback.int3_vect) {
-		atmega128_exint.callback.int3_vect();
-	}
-}
-ISR(INT4_vect)
-{
-	if(atmega128_exint.callback.int4_vect) {
-		atmega128_exint.callback.int4_vect();
-	}
-}
-ISR(INT5_vect)
-{
-	if(atmega128_exint.callback.int5_vect) {
-		atmega128_exint.callback.int5_vect();
-	}
-}
-ISR(INT6_vect)
-{
-	if(atmega128_exint.callback.int6_vect) {
-		atmega128_exint.callback.int6_vect();
-	}
-}
-ISR(INT7_vect)
-{
-	if(atmega128_exint.callback.int7_vect) {
-		atmega128_exint.callback.int7_vect();
 	}
 }
 

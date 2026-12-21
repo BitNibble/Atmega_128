@@ -16,21 +16,8 @@ Date:     07/01/2024
 	#error "Not Atmega 128"
 #endif
 
-typedef struct {
-	void (*int0_vect)(void);
-	void (*int1_vect)(void);
-	void (*int2_vect)(void);
-	void (*int3_vect)(void);
-	void (*int4_vect)(void);
-	void (*int5_vect)(void);
-	void (*int6_vect)(void);
-	void (*int7_vect)(void);
-}EXINT0_Callback;
-
 /*** Handler ***/
 typedef struct {
-	// Callback
-	EXINT0_Callback callback;
 	// V-table
 	void (*set)(uint8_t channel, uint8_t sense);
 	void (*off)(uint8_t channel);

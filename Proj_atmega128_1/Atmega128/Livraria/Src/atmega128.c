@@ -113,13 +113,24 @@ uint16_t BAUDRATEdouble(uint32_t BAUD){uint32_t baudrate = F_CPU/8; baudrate /= 
 uint16_t BAUDRATEsynchronous(uint32_t BAUD){uint32_t baudrate = F_CPU/2; baudrate /= BAUD; baudrate -= 1; return (uint16_t) baudrate;}
 #if defined(_ATMEGA128_INSTANCE_H_)
 
-void ClockPrescalerSelect(volatile uint8_t prescaler){ volatile uint8_t sreg; prescaler &= 0x7F;
-	sreg = atmega128_setup.cpu->sreg.var; atmega128_setup.cpu->sreg.var &= ~(1 << 7); 
-	atmega128_setup.cpu->xdiv.var = prescaler; atmega128_setup.cpu->xdiv.par.xdiven = 1; 
-	atmega128_setup.cpu->sreg.var = sreg;
+void ClockPrescalerSelect(volatile uint8_t prescaler)
+{
+	prescaler &= 0x7F;
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		atmega128_setup.cpu->xdiv.var = prescaler;         // Load divider with XDIVEN = 0
+		atmega128_setup.cpu->xdiv.var = prescaler | (1 << XDIVEN); // Enable divider cleanly
+	}
 }
-void MoveInterruptsToBoot(void){volatile uint8_t sreg; sreg = atmega128_setup.cpu->sreg.var; atmega128_setup.cpu->sreg.var &= ~(1 << 7);
-	atmega128_setup.cpu->mcucr.par.ivce = 1; atmega128_setup.cpu->mcucr.par.ivsel = 1; atmega128_setup.cpu->sreg.var = sreg;
+
+void MoveInterruptsToBoot(void)
+{
+	ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+	{
+		uint8_t base = atmega128_setup.cpu->mcucr.var & ~((1 << IVCE) | (1 << IVSEL));
+		atmega128_setup.cpu->mcucr.var = base | (1 << IVCE);
+		atmega128_setup.cpu->mcucr.var = base | (1 << IVSEL);
+	}
 }
 
 #endif

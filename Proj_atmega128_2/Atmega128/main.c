@@ -25,7 +25,7 @@ Comment:
 #define F_CPU 16000000UL
 
 /*** Library ***/
-#include "atmega128analog.h"
+#include "atmega128_analog.h"
 #include "atmega128timer0.h"
 #include "atmega128timer1.h"
 #include "atmega128timer2.h"
@@ -111,13 +111,13 @@ uint8_t tnum = 170;
 // RAMSTART
 
 // Parameters timers
-tc0()->callback.comp_vect = timer0_comp_vect;
+irq()->timer->timer0->comp = timer0_comp_vect;
 tc0()->compare(249);
 tc0()->start(64);
 tc1()->compoutmodeB(2);
 tc1()->compareA(20000);
 tc1()->start(8);
-tc2()->callback.comp_vect = timer2_comp_vect;
+irq()->timer->timer2->comp = timer2_comp_vect;
 tc2()->start(0);
 
 // rtc setup pin

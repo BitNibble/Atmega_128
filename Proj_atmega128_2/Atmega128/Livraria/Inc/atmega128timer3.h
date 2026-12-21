@@ -20,19 +20,8 @@ Date:     14/07/2025
 	#error "Not Atmega 128"
 #endif
 
-/*** Callback ***/
-typedef struct {
-	void (*capt_vect)(void);
-	void (*compa_vect)(void);
-	void (*compb_vect)(void);
-	void (*compc_vect)(void);
-	void (*ovf_vect)(void);
-}TC3_Callback;
-
 /*** Handler ***/
 typedef struct{
-	TC3_Callback callback;
-	
 	// V-table
 	void (*wavegenmode)(unsigned char wavegenmode);
 	void (*interrupt)(unsigned char interrupt);

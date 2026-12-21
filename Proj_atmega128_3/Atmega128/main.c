@@ -91,13 +91,13 @@ HX711_data.divfactor_64 = hx.get_cal(&hx)->divfactor_64;
 HX711_data.divfactor_128 = hx.get_cal(&hx)->divfactor_128;
 HX711_data.status = hx.get_cal(&hx)->status;
 
-tc0()->callback.comp_vect = timer0_comp_vect;
+irq()->timer->timer0->comp = timer0_comp_vect;
 tc0()->compoutmode(1); // troubleshooting blinking PORTB 5
 tc0()->compare(60); // 8 -> 79 -> 80 us, fine tunned = 8 -> 60 -> 30.4us
 tc0()->start(8); // 1 -> 32 us , 8 -> 256 us , 32 64 128 256 1024
 
 // to be used to jump menu for calibration in progress
-tc1()->callback.compa_vect = timer1_compa_vect;
+irq()->timer->timer1->compa = timer1_compa_vect;
 tc1()->compoutmodeA(1); // troubleshooting blinking PORTB 6
 tc1()->compareA(62800); // Freq = 256 -> 62800 -> 2 s
 tc1()->start(256);

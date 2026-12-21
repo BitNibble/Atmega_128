@@ -44,12 +44,6 @@ static void usart0_callback_udre(void);
 
 /*** Internal State ***/
 static USART0_Handler atmega128_usart0 = {
-	// Callback
-	.callback = {
-		.rx_vect = usart0_callback_rx,
-		.udre_vect = usart0_callback_udre,
-		.tx_vect = NULL
-	},
 	// V-table
 	.read = USART0_read,
 	.getch = USART0_getch,
@@ -136,6 +130,10 @@ void usart0_enable(uint32_t baud, unsigned int fdbits, unsigned int stopbits, un
 			break;
 		}
 	#endif
+	
+	irq()->uart->usart0->rxc = usart0_callback_rx;
+	irq()->uart->usart0->udre = usart0_callback_udre;
+	
 	dev()->cpu->sreg.par.i = 1;
 }
 
@@ -255,26 +253,6 @@ static void usart0_callback_rx(void)
 static void usart0_callback_udre(void)
 {
 	dev()->usart0->ucsr0b.var &= ~(1 << UDRIE0);
-}
-
-/*** Interrupt ***/
-ISR(UART0_RECEIVE_COMPLETE)
-{
-	if (atmega128_usart0.callback.rx_vect) {
-		atmega128_usart0.callback.rx_vect();
-	}
-}
-ISR(UART0_DATA_REGISTER_EMPTY)
-{
-	if (atmega128_usart0.callback.udre_vect) {
-		atmega128_usart0.callback.udre_vect();
-	}
-}
-ISR(UART0_TRANSMIT_COMPLETE)
-{
-	if (atmega128_usart0.callback.tx_vect) {
-		atmega128_usart0.callback.tx_vect();
-	}
 }
 
 /*** EOF ***/

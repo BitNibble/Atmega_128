@@ -18,11 +18,6 @@ uint8_t TIMER_COUNTER0_stop(void);
 
 /*** Internal State ***/
 static TC0_Handler atmega128_tc0 = {
-	// Callback
-	.callback = {
-		.comp_vect = NULL,
-		.ovf_vect = NULL
-	},
 	// V-table
 	.wavegenmode = TIMER_COUNTER0_wavegenmode,
 	.interrupt = TIMER_COUNTER0_interrupt,
@@ -169,20 +164,6 @@ void TIMER_COUNTER0_compare(unsigned char compare)
 // Set Output Compare Register OCR0
 {
 	dev()->tc0->ocr0.var = compare;
-}
-
-/*** Interrupt ***/
-ISR(TIMER0_COMP_vect)
-{
-	if (atmega128_tc0.callback.comp_vect) {
-		atmega128_tc0.callback.comp_vect();
-	}
-}
-ISR(TIMER0_OVF_vect)
-{
-	if (atmega128_tc0.callback.ovf_vect) {
-		atmega128_tc0.callback.ovf_vect();
-	}
 }
 	
 /*** EOF ***/

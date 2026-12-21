@@ -42,8 +42,8 @@ SUBDIRS :=  \
 C_SRCS +=  \
 ../Livraria/Src/74hc595.c \
 ../Livraria/Src/atmega128.c \
-../Livraria/Src/atmega128analog.c \
 ../Livraria/Src/atmega128interrupt.c \
+../Livraria/Src/atmega128mapping.c \
 ../Livraria/Src/atmega128spi.c \
 ../Livraria/Src/atmega128timer0.c \
 ../Livraria/Src/atmega128timer1.c \
@@ -52,8 +52,11 @@ C_SRCS +=  \
 ../Livraria/Src/atmega128twi.c \
 ../Livraria/Src/atmega128usart0.c \
 ../Livraria/Src/atmega128usart1.c \
+../Livraria/Src/atmega128_analog.c \
+../Livraria/Src/atmega128_irq.c \
 ../Livraria/Src/atmegaeeprom.c \
 ../Livraria/Src/bt05atcommands.c \
+../Livraria/Src/BT_Commands.c \
 ../Livraria/Src/buffer.c \
 ../Livraria/Src/clock.c \
 ../Livraria/Src/esp01atcommands.c \
@@ -63,11 +66,15 @@ C_SRCS +=  \
 ../Livraria/Src/hc42atcommands.c \
 ../Livraria/Src/hx711.c \
 ../Livraria/Src/keypad.c \
+../Livraria/Src/l293d.c \
 ../Livraria/Src/lcd.c \
 ../Livraria/Src/lcd2p.c \
 ../Livraria/Src/lfsm.c \
 ../Livraria/Src/mm74c923.c \
 ../Livraria/Src/pcf8563rtc.c \
+../Livraria/Src/pcf8575.c \
+../Livraria/Src/pcf8575lcd.c \
+../Livraria/Src/ringbuffer.c \
 ../Livraria/Src/rotenc.c \
 ../Livraria/Src/watch.c \
 ../Livraria/Src/znpid.c \
@@ -83,8 +90,8 @@ ASM_SRCS +=
 OBJS +=  \
 Livraria/Src/74hc595.o \
 Livraria/Src/atmega128.o \
-Livraria/Src/atmega128analog.o \
 Livraria/Src/atmega128interrupt.o \
+Livraria/Src/atmega128mapping.o \
 Livraria/Src/atmega128spi.o \
 Livraria/Src/atmega128timer0.o \
 Livraria/Src/atmega128timer1.o \
@@ -93,8 +100,11 @@ Livraria/Src/atmega128timer3.o \
 Livraria/Src/atmega128twi.o \
 Livraria/Src/atmega128usart0.o \
 Livraria/Src/atmega128usart1.o \
+Livraria/Src/atmega128_analog.o \
+Livraria/Src/atmega128_irq.o \
 Livraria/Src/atmegaeeprom.o \
 Livraria/Src/bt05atcommands.o \
+Livraria/Src/BT_Commands.o \
 Livraria/Src/buffer.o \
 Livraria/Src/clock.o \
 Livraria/Src/esp01atcommands.o \
@@ -104,11 +114,15 @@ Livraria/Src/hc05atcommands.o \
 Livraria/Src/hc42atcommands.o \
 Livraria/Src/hx711.o \
 Livraria/Src/keypad.o \
+Livraria/Src/l293d.o \
 Livraria/Src/lcd.o \
 Livraria/Src/lcd2p.o \
 Livraria/Src/lfsm.o \
 Livraria/Src/mm74c923.o \
 Livraria/Src/pcf8563rtc.o \
+Livraria/Src/pcf8575.o \
+Livraria/Src/pcf8575lcd.o \
+Livraria/Src/ringbuffer.o \
 Livraria/Src/rotenc.o \
 Livraria/Src/watch.o \
 Livraria/Src/znpid.o \
@@ -117,8 +131,8 @@ main.o
 OBJS_AS_ARGS +=  \
 Livraria/Src/74hc595.o \
 Livraria/Src/atmega128.o \
-Livraria/Src/atmega128analog.o \
 Livraria/Src/atmega128interrupt.o \
+Livraria/Src/atmega128mapping.o \
 Livraria/Src/atmega128spi.o \
 Livraria/Src/atmega128timer0.o \
 Livraria/Src/atmega128timer1.o \
@@ -127,8 +141,11 @@ Livraria/Src/atmega128timer3.o \
 Livraria/Src/atmega128twi.o \
 Livraria/Src/atmega128usart0.o \
 Livraria/Src/atmega128usart1.o \
+Livraria/Src/atmega128_analog.o \
+Livraria/Src/atmega128_irq.o \
 Livraria/Src/atmegaeeprom.o \
 Livraria/Src/bt05atcommands.o \
+Livraria/Src/BT_Commands.o \
 Livraria/Src/buffer.o \
 Livraria/Src/clock.o \
 Livraria/Src/esp01atcommands.o \
@@ -138,11 +155,15 @@ Livraria/Src/hc05atcommands.o \
 Livraria/Src/hc42atcommands.o \
 Livraria/Src/hx711.o \
 Livraria/Src/keypad.o \
+Livraria/Src/l293d.o \
 Livraria/Src/lcd.o \
 Livraria/Src/lcd2p.o \
 Livraria/Src/lfsm.o \
 Livraria/Src/mm74c923.o \
 Livraria/Src/pcf8563rtc.o \
+Livraria/Src/pcf8575.o \
+Livraria/Src/pcf8575lcd.o \
+Livraria/Src/ringbuffer.o \
 Livraria/Src/rotenc.o \
 Livraria/Src/watch.o \
 Livraria/Src/znpid.o \
@@ -151,8 +172,8 @@ main.o
 C_DEPS +=  \
 Livraria/Src/74hc595.d \
 Livraria/Src/atmega128.d \
-Livraria/Src/atmega128analog.d \
 Livraria/Src/atmega128interrupt.d \
+Livraria/Src/atmega128mapping.d \
 Livraria/Src/atmega128spi.d \
 Livraria/Src/atmega128timer0.d \
 Livraria/Src/atmega128timer1.d \
@@ -161,8 +182,11 @@ Livraria/Src/atmega128timer3.d \
 Livraria/Src/atmega128twi.d \
 Livraria/Src/atmega128usart0.d \
 Livraria/Src/atmega128usart1.d \
+Livraria/Src/atmega128_analog.d \
+Livraria/Src/atmega128_irq.d \
 Livraria/Src/atmegaeeprom.d \
 Livraria/Src/bt05atcommands.d \
+Livraria/Src/BT_Commands.d \
 Livraria/Src/buffer.d \
 Livraria/Src/clock.d \
 Livraria/Src/esp01atcommands.d \
@@ -172,11 +196,15 @@ Livraria/Src/hc05atcommands.d \
 Livraria/Src/hc42atcommands.d \
 Livraria/Src/hx711.d \
 Livraria/Src/keypad.d \
+Livraria/Src/l293d.d \
 Livraria/Src/lcd.d \
 Livraria/Src/lcd2p.d \
 Livraria/Src/lfsm.d \
 Livraria/Src/mm74c923.d \
 Livraria/Src/pcf8563rtc.d \
+Livraria/Src/pcf8575.d \
+Livraria/Src/pcf8575lcd.d \
+Livraria/Src/ringbuffer.d \
 Livraria/Src/rotenc.d \
 Livraria/Src/watch.d \
 Livraria/Src/znpid.d \
@@ -185,8 +213,8 @@ main.d
 C_DEPS_AS_ARGS +=  \
 Livraria/Src/74hc595.d \
 Livraria/Src/atmega128.d \
-Livraria/Src/atmega128analog.d \
 Livraria/Src/atmega128interrupt.d \
+Livraria/Src/atmega128mapping.d \
 Livraria/Src/atmega128spi.d \
 Livraria/Src/atmega128timer0.d \
 Livraria/Src/atmega128timer1.d \
@@ -195,8 +223,11 @@ Livraria/Src/atmega128timer3.d \
 Livraria/Src/atmega128twi.d \
 Livraria/Src/atmega128usart0.d \
 Livraria/Src/atmega128usart1.d \
+Livraria/Src/atmega128_analog.d \
+Livraria/Src/atmega128_irq.d \
 Livraria/Src/atmegaeeprom.d \
 Livraria/Src/bt05atcommands.d \
+Livraria/Src/BT_Commands.d \
 Livraria/Src/buffer.d \
 Livraria/Src/clock.d \
 Livraria/Src/esp01atcommands.d \
@@ -206,11 +237,15 @@ Livraria/Src/hc05atcommands.d \
 Livraria/Src/hc42atcommands.d \
 Livraria/Src/hx711.d \
 Livraria/Src/keypad.d \
+Livraria/Src/l293d.d \
 Livraria/Src/lcd.d \
 Livraria/Src/lcd2p.d \
 Livraria/Src/lfsm.d \
 Livraria/Src/mm74c923.d \
 Livraria/Src/pcf8563rtc.d \
+Livraria/Src/pcf8575.d \
+Livraria/Src/pcf8575lcd.d \
+Livraria/Src/ringbuffer.d \
 Livraria/Src/rotenc.d \
 Livraria/Src/watch.d \
 Livraria/Src/znpid.d \
@@ -244,14 +279,14 @@ Livraria/Src/atmega128.o: ../Livraria/Src/atmega128.c
 	@echo Finished building: $<
 	
 
-Livraria/Src/atmega128analog.o: ../Livraria/Src/atmega128analog.c
+Livraria/Src/atmega128interrupt.o: ../Livraria/Src/atmega128interrupt.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
 	@echo Finished building: $<
 	
 
-Livraria/Src/atmega128interrupt.o: ../Livraria/Src/atmega128interrupt.c
+Livraria/Src/atmega128mapping.o: ../Livraria/Src/atmega128mapping.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
@@ -314,6 +349,20 @@ Livraria/Src/atmega128usart1.o: ../Livraria/Src/atmega128usart1.c
 	@echo Finished building: $<
 	
 
+Livraria/Src/atmega128_analog.o: ../Livraria/Src/atmega128_analog.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/Src/atmega128_irq.o: ../Livraria/Src/atmega128_irq.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
 Livraria/Src/atmegaeeprom.o: ../Livraria/Src/atmegaeeprom.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
@@ -322,6 +371,13 @@ Livraria/Src/atmegaeeprom.o: ../Livraria/Src/atmegaeeprom.c
 	
 
 Livraria/Src/bt05atcommands.o: ../Livraria/Src/bt05atcommands.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/Src/BT_Commands.o: ../Livraria/Src/BT_Commands.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
@@ -391,6 +447,13 @@ Livraria/Src/keypad.o: ../Livraria/Src/keypad.c
 	@echo Finished building: $<
 	
 
+Livraria/Src/l293d.o: ../Livraria/Src/l293d.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
 Livraria/Src/lcd.o: ../Livraria/Src/lcd.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
@@ -420,6 +483,27 @@ Livraria/Src/mm74c923.o: ../Livraria/Src/mm74c923.c
 	
 
 Livraria/Src/pcf8563rtc.o: ../Livraria/Src/pcf8563rtc.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/Src/pcf8575.o: ../Livraria/Src/pcf8575.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/Src/pcf8575lcd.o: ../Livraria/Src/pcf8575lcd.c
+	@echo Building file: $<
+	@echo Invoking: AVR/GNU C Compiler : 5.4.0
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 
+	@echo Finished building: $<
+	
+
+Livraria/Src/ringbuffer.o: ../Livraria/Src/ringbuffer.c
 	@echo Building file: $<
 	@echo Invoking: AVR/GNU C Compiler : 5.4.0
 	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avr8-gnu-toolchain\bin\avr-gcc.exe$(QUOTE)  -x c -funsigned-char -funsigned-bitfields -DDEBUG  -I"C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\include" -I"../Livraria/Inc"  -O1 -ffunction-sections -fdata-sections -fpack-struct -fshort-enums -mrelax -g2 -Wall -Wextra -mmcu=atmega128 -B "C:\Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.3.300\gcc\dev\atmega128" -c -std=gnu99 -MD -MP -MF "$(@:%.o=%.d)" -MT"$(@:%.o=%.d)" -MT"$(@:%.o=%.o)"   -o "$@" "$<" 

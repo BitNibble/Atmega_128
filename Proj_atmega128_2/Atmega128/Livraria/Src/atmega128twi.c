@@ -22,10 +22,6 @@ void TWI_wait_twint(uint16_t nticks);
 
 /*** Internal State ***/
 static TWI0_Handler atmega128_twi = {
-	// Callback
-	.callback = {
-		.twi_vect = NULL
-	},
 	// V-table
 	.start = TWI_start,
 	.connect = TWI_connect,
@@ -176,14 +172,6 @@ void TWI_wait_twint(uint16_t nticks)
 		_delay_us(1);
 		if(i > nticks) // timeout
 		break;
-	}
-}
-
-/*** Interrupt ***/
-ISR(TWI_vect)
-{
-	if(atmega128_twi.callback.twi_vect){
-		atmega128_twi.callback.twi_vect();
 	}
 }
 

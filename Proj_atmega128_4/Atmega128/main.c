@@ -71,7 +71,7 @@ int16_t m_value; // manual positioning
 char mstr[6]="90"; // manual position vector
 ptr=str;
 /***Parameters timers***/
-tc0()->callback.comp_vect = timer0_comp_vect;
+irq()->timer->timer0->comp = timer0_comp_vect;
 tc0()->compare(249);
 tc0()->start(64);
 tc1()->compoutmodeB(2);

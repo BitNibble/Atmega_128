@@ -32,7 +32,7 @@ Date:     15/07/2025
 /*********************************************************/
 // MODULES
 #ifdef _ANALOG_MODULE_
-	#include "atmega128analog.h"
+	#include "atmega128_analog.h"
 //#else
 //	#warning "NO ANALOG MODULE"
 #endif

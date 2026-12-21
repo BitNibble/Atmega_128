@@ -6,8 +6,6 @@ Livraria\Src\74hc595.c
 
 Livraria\Src\atmega128.c
 
-Livraria\Src\atmega128analog.c
-
 Livraria\Src\atmega128interrupt.c
 
 Livraria\Src\atmega128mapping.c
@@ -28,9 +26,15 @@ Livraria\Src\atmega128usart0.c
 
 Livraria\Src\atmega128usart1.c
 
+Livraria\Src\atmega128_analog.c
+
+Livraria\Src\atmega128_irq.c
+
 Livraria\Src\atmegaeeprom.c
 
 Livraria\Src\bt05atcommands.c
+
+Livraria\Src\BT_Commands.c
 
 Livraria\Src\buffer.c
 

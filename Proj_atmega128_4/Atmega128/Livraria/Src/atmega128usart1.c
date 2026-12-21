@@ -44,12 +44,6 @@ static void usart1_callback_udre(void);
 
 /*** Internal State ***/
 static USART1_Handler atmega128_usart1 = {
-	// Callback
-	.callback = {
-		.rx_vect = usart1_callback_rx,
-		.udre_vect = usart1_callback_udre,
-		.tx_vect = NULL
-	},
 	// V-table
 	.read = uart1_read,
 	.getch = uart1_getch,
@@ -136,6 +130,10 @@ void usart1_enable( uint32_t baud, unsigned int FDbits, unsigned int Stopbits, u
 			break;
 		}
 	#endif
+	
+	irq()->uart->usart1->rxc = usart1_callback_rx;
+	irq()->uart->usart1->udre = usart1_callback_udre;
+	
 	dev()->cpu->sreg.par.i = 1;
 }
 
@@ -255,26 +253,6 @@ static void usart1_callback_rx(void)
 static void usart1_callback_udre(void)
 {
 	dev()->usart1->ucsr1b.var &= ~(1 << UDRIE1);
-}
-
-/*** Interrupt ***/
-SIGNAL(UART1_RECEIVE_COMPLETE)
-{
-	if (atmega128_usart1.callback.rx_vect) {
-		atmega128_usart1.callback.rx_vect();
-	}
-}
-SIGNAL(UART1_DATA_REGISTER_EMPTY)
-{
-	if (atmega128_usart1.callback.udre_vect) {
-		atmega128_usart1.callback.udre_vect();
-	}
-}
-SIGNAL(UART1_TRANSMIT_COMPLETE)
-{
-	if (atmega128_usart1.callback.tx_vect) {
-		atmega128_usart1.callback.tx_vect();
-	}
 }
 
 /*** EOF ***/

@@ -18,11 +18,6 @@ uint8_t TIMER_COUNTER2_stop(void);
 
 /*** Internal State ***/
 static TC2_Handler atmega128_tc2 = {
-	// Callback
-	.callback = {
-		.comp_vect = NULL,
-		.ovf_vect = NULL
-	},
 	// V-table
 	.wavegenmode = TIMER_COUNTER2_wavegenmode,
 	.interrupt = TIMER_COUNTER2_interrupt,
@@ -174,16 +169,6 @@ uint8_t TIMER_COUNTER2_stop(void)
 	dev()->tc2->tccr2.var &= ~(7 << CS20); // No clock source. (Timer/Counter stopped)
 	timer2_state = 0;
 	return timer2_state;
-}
-
-/*** Interrupt ***/
-ISR(TIMER2_COMP_vect)
-{
-	if(atmega128_tc2.callback.comp_vect){ atmega128_tc2.callback.comp_vect(); }
-}
-ISR(TIMER2_OVF_vect)
-{
-	if(atmega128_tc2.callback.ovf_vect){ atmega128_tc2.callback.ovf_vect(); }
 }
 
 /*** EOF ***/

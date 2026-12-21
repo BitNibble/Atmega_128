@@ -28,15 +28,8 @@ Date:     04/09/2025
 #define DD_MOSI 2
 #define DD_MISO 3
 
-/*** Callback ***/
-typedef struct {
-	void (*stc_vect)(void);
-}SPI0_Callback;
-
 /*** Handler ***/
 typedef struct{
-	SPI0_Callback callback;
-	
 	// V-table
 	void (*transfer_sync) (uint8_t * dataout, uint8_t * datain, uint8_t len);
 	void (*transmit_sync) (uint8_t * dataout, uint8_t len);

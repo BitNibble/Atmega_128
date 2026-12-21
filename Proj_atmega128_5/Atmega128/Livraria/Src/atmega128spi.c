@@ -19,10 +19,6 @@ uint8_t spi_fast_shift (uint8_t data);
 
 /*** Internal State ***/
 static SPI0_Handler atmega128_spi = {
-	// Callback
-	.callback = {
-		.stc_vect = NULL
-	},
 	// V-table
 	.transfer_sync = spi_transfer_sync,
 	.transmit_sync = spi_transmit_sync,
@@ -156,12 +152,6 @@ uint8_t spi_fast_shift (uint8_t data)
 	dev()->spi->spdr.var = data;
 	while((dev()->spi->spsr.var & (1 << SPIF)) == 0) ; // polling, serial transfer is complete interrupt.
 	return dev()->spi->spdr.var;
-}
-
-/*** Interrupt ***/
-ISR( SPI_SERIAL_TRANSFER_COMPLETE )
-{
-	if( atmega128_spi.callback.stc_vect ){ atmega128_spi.callback.stc_vect(); }
 }
 	
 /*** EOF ***/

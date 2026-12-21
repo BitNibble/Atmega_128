@@ -65,15 +65,9 @@ Date:     13/07/2025
 #define TWI_PRESCALER_MASK 0x03
 #define TWI_ADDRESS_REGISTER_MASK 0xFE
 #define Nticks 1023 // anti polling freeze.
- 
- typedef struct {
-	 void (*twi_vect)(void);
-}TWI0_CAllback;
 
 /*** Handler ***/
 typedef struct{
-	// Calback
-	TWI0_CAllback callback;
 	// V-table
 	void (*start)(void);
 	uint8_t (*connect)(uint8_t address, uint8_t rw);  // now returns uint8_t status

@@ -21,13 +21,13 @@ Date:	  27092025
 /*** Library ***/
 #include <avr/io.h>
 #include "atmega128_instance.h"
+#include "atmega128_irq.h"
 #include <avr/boot.h>
 #include <avr/fuse.h>
 #include <avr/wdt.h>
 #include <avr/eeprom.h>
 #include <avr/pgmspace.h>
 #include <avr/sleep.h>
-#include <avr/interrupt.h>
 #include <util/atomic.h>
 #include <util/delay.h>
 

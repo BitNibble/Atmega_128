@@ -22,14 +22,6 @@ uint8_t TIMER_COUNTER3_stop(void);
 
 /*** Internal State ***/
 static TC3_Handler atmega128_tc3 = {
-	// Callback
-	.callback = {
-		.capt_vect = NULL,
-		.compa_vect = NULL,
-		.compb_vect = NULL,
-		.compc_vect = NULL,
-		.ovf_vect = NULL
-	},
 	// V-table
 	.wavegenmode = TIMER_COUNTER3_wavegenmode,
 	.interrupt = TIMER_COUNTER3_interrupt,
@@ -325,28 +317,6 @@ uint8_t TIMER_COUNTER3_stop(void)
 	dev()->tc3->tccr3b.var &= ~(7 << CS30); // No clock source. (Timer/Counter stopped)
 	timer3_state = 0;
 	return timer3_state;
-}
-
-/*** Interrupt ***/
-ISR(TIMER3_CAPT_vect)
-{
-	if(atmega128_tc3.callback.capt_vect){ atmega128_tc3.callback.capt_vect(); }
-}
-ISR(TIMER3_COMPA_vect)
-{
-	if(atmega128_tc3.callback.compa_vect){ atmega128_tc3.callback.compa_vect(); }
-}
-ISR(TIMER3_COMPB_vect)
-{
-	if(atmega128_tc3.callback.compb_vect){ atmega128_tc3.callback.compb_vect(); }
-}
-ISR(TIMER3_COMPC_vect)
-{
-	if(atmega128_tc3.callback.compc_vect){ atmega128_tc3.callback.compc_vect(); }
-}
-ISR(TIMER3_OVF_vect)
-{
-	if(atmega128_tc3.callback.ovf_vect){ atmega128_tc3.callback.ovf_vect(); }
 }
 
 /*** EOF ***/

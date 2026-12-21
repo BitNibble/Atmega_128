@@ -6,9 +6,9 @@ Livraria\Src\74hc595.c
 
 Livraria\Src\atmega128.c
 
-Livraria\Src\atmega128analog.c
-
 Livraria\Src\atmega128interrupt.c
+
+Livraria\Src\atmega128mapping.c
 
 Livraria\Src\atmega128spi.c
 
@@ -26,9 +26,15 @@ Livraria\Src\atmega128usart0.c
 
 Livraria\Src\atmega128usart1.c
 
+Livraria\Src\atmega128_analog.c
+
+Livraria\Src\atmega128_irq.c
+
 Livraria\Src\atmegaeeprom.c
 
 Livraria\Src\bt05atcommands.c
+
+Livraria\Src\BT_Commands.c
 
 Livraria\Src\buffer.c
 
@@ -48,6 +54,8 @@ Livraria\Src\hx711.c
 
 Livraria\Src\keypad.c
 
+Livraria\Src\l293d.c
+
 Livraria\Src\lcd.c
 
 Livraria\Src\lcd2p.c
@@ -57,6 +65,12 @@ Livraria\Src\lfsm.c
 Livraria\Src\mm74c923.c
 
 Livraria\Src\pcf8563rtc.c
+
+Livraria\Src\pcf8575.c
+
+Livraria\Src\pcf8575lcd.c
+
+Livraria\Src\ringbuffer.c
 
 Livraria\Src\rotenc.c
 
