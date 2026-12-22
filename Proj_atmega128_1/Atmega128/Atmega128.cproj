@@ -159,52 +159,52 @@
     <Compile Include="Livraria\Inc\atmega128.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmega128interrupt.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Inc\atmega128mapping.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Inc\atmega128spi.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Inc\atmega128timer0.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Inc\atmega128timer1.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Inc\atmega128timer2.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Inc\atmega128timer3.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Inc\atmega128twi.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Inc\atmega128usart0.h">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Inc\atmega128usart1.h">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="Livraria\Inc\atmega128_analog.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\atmega128_instance.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="Livraria\Inc\atmega128_interrupt.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="Livraria\Inc\atmega128_irq.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega128_mapping.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\atmega128_register.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\atmegaeeprom.h">
+    <Compile Include="Livraria\Inc\atmega128_spi.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\bt05atcommands.h">
+    <Compile Include="Livraria\Inc\atmega128_timer0.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega128_timer1.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega128_timer2.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega128_timer3.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega128_twi.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega128_usart0.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega128_usart1.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\atmega_eeprom.h">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Inc\bt05_atcommands.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\BT_Commands.h">
@@ -216,7 +216,7 @@
     <Compile Include="Livraria\Inc\clock.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\esp01atcommands.h">
+    <Compile Include="Livraria\Inc\esp01_atcommands.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\explode.h">
@@ -225,10 +225,10 @@
     <Compile Include="Livraria\Inc\function.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\hc05atcommands.h">
+    <Compile Include="Livraria\Inc\hc05_atcommands.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\hc42atcommands.h">
+    <Compile Include="Livraria\Inc\hc42_atcommands.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\hx711.h">
@@ -252,13 +252,13 @@
     <Compile Include="Livraria\Inc\mm74c923.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\pcf8563rtc.h">
+    <Compile Include="Livraria\Inc\pcf8563_rtc.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\pcf8575.h">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Inc\pcf8575lcd.h">
+    <Compile Include="Livraria\Inc\pcf8575_lcd.h">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Inc\ringbuffer.h">
@@ -279,46 +279,46 @@
     <Compile Include="Livraria\Src\atmega128.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmega128interrupt.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Src\atmega128mapping.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Src\atmega128spi.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Src\atmega128timer0.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Src\atmega128timer1.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Src\atmega128timer2.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Src\atmega128timer3.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Src\atmega128twi.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Src\atmega128usart0.c">
-      <SubType>compile</SubType>
-    </Compile>
-    <Compile Include="Livraria\Src\atmega128usart1.c">
-      <SubType>compile</SubType>
-    </Compile>
     <Compile Include="Livraria\Src\atmega128_analog.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega128_interrupt.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\atmega128_irq.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\atmegaeeprom.c">
+    <Compile Include="Livraria\Src\atmega128_mapping.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\bt05atcommands.c">
+    <Compile Include="Livraria\Src\atmega128_spi.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega128_timer0.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega128_timer1.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega128_timer2.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega128_timer3.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega128_twi.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega128_usart0.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega128_usart1.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\atmega_eeprom.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="Livraria\Src\bt05_atcommands.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\BT_Commands.c">
@@ -330,7 +330,7 @@
     <Compile Include="Livraria\Src\clock.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\esp01atcommands.c">
+    <Compile Include="Livraria\Src\esp01_atcommands.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\explode.c">
@@ -339,10 +339,10 @@
     <Compile Include="Livraria\Src\function.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\hc05atcommands.c">
+    <Compile Include="Livraria\Src\hc05_atcommands.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\hc42atcommands.c">
+    <Compile Include="Livraria\Src\hc42_atcommands.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\hx711.c">
@@ -366,13 +366,13 @@
     <Compile Include="Livraria\Src\mm74c923.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\pcf8563rtc.c">
+    <Compile Include="Livraria\Src\pcf8563_rtc.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\pcf8575.c">
       <SubType>compile</SubType>
     </Compile>
-    <Compile Include="Livraria\Src\pcf8575lcd.c">
+    <Compile Include="Livraria\Src\pcf8575_lcd.c">
       <SubType>compile</SubType>
     </Compile>
     <Compile Include="Livraria\Src\ringbuffer.c">

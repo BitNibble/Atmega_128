@@ -26,18 +26,18 @@ Comment:
 
 /*** Library ***/
 #include "atmega128_analog.h"
-#include "atmega128timer0.h"
-#include "atmega128timer1.h"
-#include "atmega128timer2.h"
-#include "atmega128usart1.h"
+#include "atmega128_timer0.h"
+#include "atmega128_timer1.h"
+#include "atmega128_timer2.h"
+#include "atmega128_usart1.h"
 #include "function.h"
 #include "lcd.h"
-#include "pcf8563rtc.h"
+#include "pcf8563_rtc.h"
 #include "pcf8575.h"
-#include "pcf8575lcd.h"
+#include "pcf8575_lcd.h"
 #include "keypad.h"
 #include "74hc595.h"
-#include "hc05atcommands.h"
+#include "hc05_atcommands.h"
 #include <string.h>
 
 /*** Constant & Macro ***/

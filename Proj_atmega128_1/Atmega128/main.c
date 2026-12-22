@@ -18,7 +18,7 @@ Comment:
 #define F_CPU 16000000UL
 
 /*** Library ***/
-#include "atmega128mapping.h"
+#include "atmega128_mapping.h"
 #include "lcd.h"
 #include "function.h"
 #include "keypad.h"

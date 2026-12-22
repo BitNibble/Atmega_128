@@ -23,9 +23,9 @@ Comment:
 #define F_CPU 16000000UL
 
 /*** Library ***/
-#include "atmega128timer0.h"
-#include "atmegaeeprom.h"
-#include "atmega128timer1.h"
+#include "atmega128_timer0.h"
+#include "atmega_eeprom.h"
+#include "atmega128_timer1.h"
 
 #include "explode.h"
 #include "function.h"

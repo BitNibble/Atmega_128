@@ -9,7 +9,7 @@ Date:     25102020
 	#define _LFSM_H_
 
 /*** Library ***/
-#include "atmegaeeprom.h"
+#include "atmega_eeprom.h"
 #include <inttypes.h>
 
 /*** Constant & Macro ***/

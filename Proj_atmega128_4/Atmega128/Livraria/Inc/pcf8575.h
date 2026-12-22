@@ -12,9 +12,9 @@ Date:     13072025
 #include <inttypes.h>
 
 #if defined __AVR_Atmega328__ || defined __AVR_ATmega328P__
-	#include "Atmega328twi.h"
+	#include "Atmega328_twi.h"
 #elif defined __AVR_ATmega64__ || defined __AVR_ATmega128__ || defined __AVR_ATmega128A__
-	#include "atmega128twi.h"
+	#include "atmega128_twi.h"
 #else
 	#error "MCU Lib not available"
 #endif

@@ -15,10 +15,10 @@ Comment:
 #define F_CPU 16000000UL
 
 /*** Library ***/
-#include "atmega128mapping.h"
+#include "atmega128_mapping.h"
 #include "function.h"
 #include "lcd.h"
-#include "pcf8563rtc.h"
+#include "pcf8563_rtc.h"
 #include "keypad.h"
 #include "74hc595.h"
 #include "znpid.h"
