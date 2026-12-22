@@ -18,7 +18,7 @@ Date:	  22122026
 /*******************************************************************/
 /********************** MAIN HARDWARE LAYER ************************/
 /*******************************************************************/
-typedef struct {
+typedef const struct {
 	// Indirect Address Register
 	Atmega128_GPIAR* const gpiar;
 	// Analog Comparator (AC)

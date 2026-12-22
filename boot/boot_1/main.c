@@ -28,6 +28,7 @@ int main(void)
 			_delay_ms(50);
 		}
 	}
+	dev()->gpioc->ddr.var &= ~(1 << PC0);
 	
 	boot_rww_enable();
 	
